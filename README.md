@@ -5,9 +5,12 @@ A Windows PowerShell companion for testing [VIctory-NVIDIA](https://github.com/t
 ```powershell
 .\Get-VictoryRun.ps1 -ObservedStage PlayerPicker
 .\Get-VictoryRun.ps1 -LogPath 'C:\Temp\victory-play.log' -ObservedStage Playable
+.\Get-VictoryRun.ps1 -LogPath 'C:\Temp\victory-play.log' -ObservedStage Playable -LastFrameSamples 30
 ```
 
 Use `Playable` after you have actually controlled the character. The tool reports the requested frame-generation setting and what Streamline reported at load. It cannot establish whether generated frames were subsequently displayed. Missing fields are reported as `unknown` or `null`; device and memory fields count matching log lines, not distinct crashes. The low-RAM flag is approximate and allows for reserved memory on a nominal 32 GB system. `physicalRamGiB` describes the machine running the script, even when `-LogPath` points to another machine's log.
+
+`recentFrameTimes` summarizes the last 60 frame-time log samples by default. Samples have variable durations. Compare logs from the same route with the same sample count and stop at the same point before opening a menu. `longestMs` captures the worst frame, while `over100MsPercent` indicates how frequent severe stalls were. The script cannot infer gameplay boundaries; the tester supplies the stage. Series S render height and actual pipeline worker count let you confirm whether the requested preset took effect.
 
 ## Suggested test
 
